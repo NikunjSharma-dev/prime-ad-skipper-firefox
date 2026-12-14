@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Ad Fast-Forward for Prime Video (personal)",
+  "version": "1.0.0",
+  "description": "Mutes and fast-forwards ads on Prime Video and clicks the ad skip button. No data collection.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "prime-ad-ff@personal.local",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  },
+  "permissions": ["storage"],
+  "icons": { "48": "icon.svg", "96": "icon.svg" },
+  "action": { "default_popup": "popup.html", "default_icon": "icon.svg" },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.primevideo.com/*",
+        "*://*.amazon.com/*",
+        "*://*.amazon.in/*",
+        "*://*.amazon.co.uk/*",
+        "*://*.amazon.de/*",
+        "*://*.amazon.co.jp/*"
+      ],
+      "js": ["content.js"],
+      "all_frames": false
+    }
+  ]
+}
