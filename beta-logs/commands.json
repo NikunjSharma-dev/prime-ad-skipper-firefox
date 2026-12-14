@@ -1,0 +1,802 @@
+[
+  {
+    "phase": "1",
+    "start": "2026-12-14T01:48:53.591+00:00",
+    "cmd": "sw_vers",
+    "expected": "Identify macOS",
+    "exit": 0,
+    "elapsed_ns": 10848750,
+    "stdout": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0.1\nBuildVersion:\t\t26A434\n",
+    "stderr": ""
+  },
+  {
+    "phase": "1",
+    "start": "2026-12-14T01:48:53.603+00:00",
+    "cmd": "uname -m",
+    "expected": "Identify architecture",
+    "exit": 0,
+    "elapsed_ns": 3523583,
+    "stdout": "arm64\n",
+    "stderr": ""
+  },
+  {
+    "phase": "1",
+    "start": "2026-12-14T01:48:53.606+00:00",
+    "cmd": "git --version",
+    "expected": "Identify Git",
+    "exit": 0,
+    "elapsed_ns": 17515000,
+    "stdout": "git version 2.54.0 (Apple Git-157)\n",
+    "stderr": ""
+  },
+  {
+    "phase": "1",
+    "start": "2026-12-14T01:48:53.624+00:00",
+    "cmd": "git status -sb",
+    "expected": "Clean main",
+    "exit": 0,
+    "elapsed_ns": 19652333,
+    "stdout": "## main...origin/main\n",
+    "stderr": ""
+  },
+  {
+    "phase": "1",
+    "start": "2026-12-14T01:48:53.644+00:00",
+    "cmd": "crew --version",
+    "expected": "Show Crew version",
+    "exit": 0,
+    "elapsed_ns": 4903750,
+    "stdout": "0.1.0\n",
+    "stderr": ""
+  },
+  {
+    "phase": "1",
+    "start": "2026-12-14T01:48:53.649+00:00",
+    "cmd": "crew who",
+    "expected": "Both keys trusted locally",
+    "exit": 0,
+    "elapsed_ns": 777709042,
+    "stdout": "member   nikunj  178306c4ba1910761f2db23a26ad986da33b788b2e789300705fc319c3119337  everywhere\nmember   this-machine  cef1ebddfa4f7da59c55c620186b85bf341cafa28a8a144a1369f4ab72fbb4bd  everywhere\n",
+    "stderr": ""
+  },
+  {
+    "phase": "1",
+    "start": "2026-12-14T01:48:54.427+00:00",
+    "cmd": "crew board",
+    "expected": "Show active claims",
+    "exit": 0,
+    "elapsed_ns": 612980333,
+    "stdout": "No files are claimed.\n",
+    "stderr": ""
+  },
+  {
+    "phase": "1",
+    "start": "2026-12-14T01:48:55.040+00:00",
+    "cmd": "crew news",
+    "expected": "Show updates",
+    "exit": 0,
+    "elapsed_ns": 646389959,
+    "stdout": "nikunj/friend claimed CREW_BETA.txt.\nnikunj/friend released CREW_BETA.txt.\n",
+    "stderr": ""
+  },
+  {
+    "phase": "1",
+    "start": "2026-12-14T01:48:55.687+00:00",
+    "cmd": "crew next",
+    "expected": "Suggest next action",
+    "exit": 0,
+    "elapsed_ns": 777363875,
+    "stdout": "On main\nYou are session raghav.\nNext: claim files before editing: crew claim <paths>\n",
+    "stderr": ""
+  },
+  {
+    "phase": "2",
+    "start": "2026-12-14T01:50:58.571+00:00",
+    "cmd": "crew claim test/content.test.js --task beta-test-raghav",
+    "expected": "Claim only test/content.test.js with task beta-test-raghav",
+    "exit": 0,
+    "elapsed_ns": 2285116625,
+    "stdout": "Claimed: test/content.test.js\n",
+    "stderr": ""
+  },
+  {
+    "phase": "2",
+    "start": "2026-12-14T01:51:00.857+00:00",
+    "cmd": "crew board",
+    "expected": "Show test/content.test.js held by raghav with task beta-test-raghav",
+    "exit": 0,
+    "elapsed_ns": 843374834,
+    "stdout": "test/content.test.js  raghav  beta-test-raghav\n",
+    "stderr": ""
+  },
+  {
+    "phase": "2",
+    "start": "2026-12-14T01:54:00.369+00:00",
+    "cmd": "crew claim ext/popup.html",
+    "expected": "Reject with busy: held by friend",
+    "exit": 1,
+    "elapsed_ns": 2462132708,
+    "stdout": "",
+    "stderr": "crew: busy: ext/popup.html (held by nikunj/friend: beta-test-nikunj)\n"
+  },
+  {
+    "phase": "2",
+    "start": "2026-12-14T01:54:02.832+00:00",
+    "cmd": "crew release test/content.test.js",
+    "expected": "Release only test/content.test.js",
+    "exit": 2,
+    "elapsed_ns": 4431916,
+    "stdout": "",
+    "stderr": "crew: wrong number of arguments for `crew release`\n"
+  },
+  {
+    "phase": "2",
+    "start": "2026-12-14T01:54:02.836+00:00",
+    "cmd": "crew board",
+    "expected": "Only friend holds ext/popup.html",
+    "exit": 0,
+    "elapsed_ns": 882622000,
+    "stdout": "test/content.test.js  raghav  beta-test-raghav\next/popup.html  nikunj/friend  beta-test-nikunj\n",
+    "stderr": ""
+  },
+  {
+    "phase": "2",
+    "start": "2026-12-14T01:54:08.193+00:00",
+    "cmd": "crew release",
+    "expected": "Release Raghav claims",
+    "exit": 0,
+    "elapsed_ns": 1994095209,
+    "stdout": "Released: test/content.test.js\n",
+    "stderr": ""
+  },
+  {
+    "phase": "2",
+    "start": "2026-12-14T01:54:10.188+00:00",
+    "cmd": "crew board",
+    "expected": "Only friend holds ext/popup.html",
+    "exit": 0,
+    "elapsed_ns": 763985666,
+    "stdout": "ext/popup.html  nikunj/friend  beta-test-nikunj\n",
+    "stderr": ""
+  },
+  {
+    "phase": "3",
+    "start": "2026-12-14T01:54:11.013+00:00",
+    "cmd": "git status -sb",
+    "expected": "Clean main",
+    "exit": 0,
+    "elapsed_ns": 19174791,
+    "stdout": "## main...origin/main\n",
+    "stderr": ""
+  },
+  {
+    "phase": "3",
+    "start": "2026-12-14T01:54:11.033+00:00",
+    "cmd": "git ls-remote origin refs/heads/main",
+    "expected": "Confirm remote base",
+    "exit": 0,
+    "elapsed_ns": 494298250,
+    "stdout": "36245d48cb8f25c1211c13d7e975f1ed3841fedb\trefs/heads/main\n",
+    "stderr": ""
+  },
+  {
+    "phase": "3",
+    "start": "2026-12-14T01:54:11.528+00:00",
+    "cmd": "git rev-parse HEAD",
+    "expected": "Confirm local base",
+    "exit": 0,
+    "elapsed_ns": 35870375,
+    "stdout": "36245d48cb8f25c1211c13d7e975f1ed3841fedb\n",
+    "stderr": ""
+  },
+  {
+    "phase": "3",
+    "start": "2026-12-14T01:54:11.565+00:00",
+    "cmd": "crew claim BETA_RAGHAV.md --task beta-test-raghav",
+    "expected": "Reserve new test file",
+    "exit": 0,
+    "elapsed_ns": 2477421000,
+    "stdout": "Claimed: BETA_RAGHAV.md\n",
+    "stderr": ""
+  },
+  {
+    "phase": "3",
+    "start": "2026-12-14T01:54:20.414+00:00",
+    "cmd": "sh -c 'set -C; printf \"# Crew beta — Raghav\\nSnapshot at %s\\n\" \"$(date -u +%FT%TZ)\" > BETA_RAGHAV.md'",
+    "expected": "Create two lines",
+    "exit": 0,
+    "elapsed_ns": 10523917,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "phase": "3",
+    "start": "2026-12-14T01:54:20.425+00:00",
+    "cmd": "cat BETA_RAGHAV.md",
+    "expected": "Baseline",
+    "exit": 0,
+    "elapsed_ns": 3728750,
+    "stdout": "# Crew beta — Raghav\nSnapshot at 2026-12-14T01:54:20Z\n",
+    "stderr": ""
+  },
+  {
+    "phase": "3",
+    "start": "2026-12-14T01:54:20.429+00:00",
+    "cmd": "crew snap",
+    "expected": "Snapshot new file",
+    "exit": 0,
+    "elapsed_ns": 186775041,
+    "stdout": "Snapshot saved.\n",
+    "stderr": ""
+  },
+  {
+    "phase": "3",
+    "start": "2026-12-14T01:54:20.616+00:00",
+    "cmd": "sh -c 'echo \"Temporary third line\" >> BETA_RAGHAV.md'",
+    "expected": "Append third line",
+    "exit": 0,
+    "elapsed_ns": 5723958,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "phase": "3",
+    "start": "2026-12-14T01:54:20.622+00:00",
+    "cmd": "crew snaps",
+    "expected": "List snapshot",
+    "exit": 0,
+    "elapsed_ns": 35647041,
+    "stdout": "  1    0s ago  main  manual\n",
+    "stderr": ""
+  },
+  {
+    "phase": "3",
+    "start": "2026-12-14T01:54:20.662+00:00",
+    "cmd": "crew changes",
+    "expected": "Show modified file",
+    "exit": 0,
+    "elapsed_ns": 119627625,
+    "stdout": "M\tBETA_RAGHAV.md\n",
+    "stderr": ""
+  },
+  {
+    "phase": "3",
+    "start": "2026-12-14T01:54:20.782+00:00",
+    "cmd": "crew changes -p",
+    "expected": "Show added line",
+    "exit": 0,
+    "elapsed_ns": 114796625,
+    "stdout": "diff --git a/BETA_RAGHAV.md b/BETA_RAGHAV.md\nindex 79fd821..9e4c655 100644\n--- a/BETA_RAGHAV.md\n+++ b/BETA_RAGHAV.md\n@@ -1,2 +1,3 @@\n # Crew beta — Raghav\n Snapshot at 2026-12-14T01:54:20Z\n+Temporary third line\n",
+    "stderr": ""
+  },
+  {
+    "phase": "3",
+    "start": "2026-12-14T01:54:20.897+00:00",
+    "cmd": "crew undo",
+    "expected": "Restore two lines",
+    "exit": 0,
+    "elapsed_ns": 364335167,
+    "stdout": "Restored: 1 written, 0 removed.\nTo reverse this: crew rewind 1797213261151069000\n",
+    "stderr": ""
+  },
+  {
+    "phase": "3",
+    "start": "2026-12-14T01:54:21.261+00:00",
+    "cmd": "cat BETA_RAGHAV.md",
+    "expected": "Match baseline",
+    "exit": 0,
+    "elapsed_ns": 3468042,
+    "stdout": "# Crew beta — Raghav\nSnapshot at 2026-12-14T01:54:20Z\n",
+    "stderr": ""
+  },
+  {
+    "phase": "3",
+    "start": "2026-12-14T01:54:21.265+00:00",
+    "cmd": "git status -sb",
+    "expected": "Only beta file",
+    "exit": 0,
+    "elapsed_ns": 17522375,
+    "stdout": "## main...origin/main\n?? BETA_RAGHAV.md\n",
+    "stderr": ""
+  },
+  {
+    "phase": "3",
+    "start": "2026-12-14T01:54:26.540+00:00",
+    "cmd": "sh -c 'echo \"Crew beta test by Raghav — 2026-12-14T01:54:20Z\" > BETA_RAGHAV.md'",
+    "expected": "Clean single line",
+    "exit": 0,
+    "elapsed_ns": 5998375,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "phase": "3",
+    "start": "2026-12-14T01:54:26.546+00:00",
+    "cmd": "sh -c 'echo \"Dummy fixture AKIA0000000000000000\" >> BETA_RAGHAV.md'",
+    "expected": "Append synthetic key",
+    "exit": 0,
+    "elapsed_ns": 5536291,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "phase": "3",
+    "start": "2026-12-14T01:54:26.552+00:00",
+    "cmd": "crew save \"Test rejection of dummy key\"",
+    "expected": "Block dummy key",
+    "exit": 1,
+    "elapsed_ns": 353331958,
+    "stdout": "",
+    "stderr": "crew: not committed, possible secrets:\n  BETA_RAGHAV.md: AWS access key\n"
+  },
+  {
+    "phase": "3",
+    "start": "2026-12-14T01:54:26.906+00:00",
+    "cmd": "git status -sb",
+    "expected": "Unstaged beta only",
+    "exit": 0,
+    "elapsed_ns": 18321208,
+    "stdout": "## main...origin/main\n?? BETA_RAGHAV.md\n",
+    "stderr": ""
+  },
+  {
+    "phase": "3",
+    "start": "2026-12-14T01:54:26.924+00:00",
+    "cmd": "git rev-parse HEAD",
+    "expected": "No commit",
+    "exit": 0,
+    "elapsed_ns": 15692417,
+    "stdout": "36245d48cb8f25c1211c13d7e975f1ed3841fedb\n",
+    "stderr": ""
+  },
+  {
+    "phase": "3",
+    "start": "2026-12-14T01:54:26.940+00:00",
+    "cmd": "sh -c 'echo \"Crew beta test by Raghav — 2026-12-14T01:54:20Z\" > BETA_RAGHAV.md'",
+    "expected": "Remove dummy fixture",
+    "exit": 0,
+    "elapsed_ns": 5820208,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "phase": "3",
+    "start": "2026-12-14T01:54:26.946+00:00",
+    "cmd": "cat BETA_RAGHAV.md",
+    "expected": "One clean line",
+    "exit": 0,
+    "elapsed_ns": 3189583,
+    "stdout": "Crew beta test by Raghav — 2026-12-14T01:54:20Z\n",
+    "stderr": ""
+  },
+  {
+    "phase": "3",
+    "start": "2026-12-14T01:54:30.769+00:00",
+    "cmd": "crew save \"Add Raghav’s Crew beta marker\"",
+    "expected": "Save marker",
+    "exit": 0,
+    "elapsed_ns": 366648959,
+    "stdout": "Committed 534c3f784e on main.\n",
+    "stderr": ""
+  },
+  {
+    "phase": "3",
+    "start": "2026-12-14T01:54:31.136+00:00",
+    "cmd": "crew check",
+    "expected": "Check for conflicts with default branch",
+    "exit": 2,
+    "elapsed_ns": 4593000,
+    "stdout": "",
+    "stderr": "crew: wrong number of arguments for `crew check`\n"
+  },
+  {
+    "phase": "3",
+    "start": "2026-12-14T01:54:31.141+00:00",
+    "cmd": "crew check origin/main",
+    "expected": "No conflicts with GitHub main",
+    "exit": 0,
+    "elapsed_ns": 34386750,
+    "stdout": "Merging origin/main is clean.\n",
+    "stderr": ""
+  },
+  {
+    "phase": "3",
+    "start": "2026-12-14T01:54:31.176+00:00",
+    "cmd": "git diff origin/main HEAD",
+    "expected": "Only clean one-line marker",
+    "exit": 0,
+    "elapsed_ns": 16238208,
+    "stdout": "diff --git a/BETA_RAGHAV.md b/BETA_RAGHAV.md\nnew file mode 100644\nindex 0000000..789ee4f\n--- /dev/null\n+++ b/BETA_RAGHAV.md\n@@ -0,0 +1 @@\n+Crew beta test by Raghav — 2026-12-14T01:54:20Z\n",
+    "stderr": ""
+  },
+  {
+    "phase": "3",
+    "start": "2026-12-14T01:54:31.192+00:00",
+    "cmd": "git status -sb",
+    "expected": "Ahead one and clean",
+    "exit": 0,
+    "elapsed_ns": 16942625,
+    "stdout": "## main...origin/main [ahead 1]\n",
+    "stderr": ""
+  },
+  {
+    "phase": "3",
+    "start": "2026-12-14T01:54:34.450+00:00",
+    "cmd": "crew land \"Add Raghav’s Crew beta marker\"",
+    "expected": "Land marker on main",
+    "exit": 0,
+    "elapsed_ns": 5347477792,
+    "stdout": "Landed 9c475d43e3: BETA_RAGHAV.md. Your claims are released.\n",
+    "stderr": ""
+  },
+  {
+    "phase": "3",
+    "start": "2026-12-14T01:54:39.798+00:00",
+    "cmd": "git ls-remote origin refs/heads/main",
+    "expected": "Match landed SHA",
+    "exit": 0,
+    "elapsed_ns": 871640959,
+    "stdout": "9c475d43e3af39a8f86c39e7574f6aa90d9f2c7a\trefs/heads/main\n",
+    "stderr": ""
+  },
+  {
+    "phase": "3",
+    "start": "2026-12-14T01:54:40.671+00:00",
+    "cmd": "git show -1 --format=%H --stat",
+    "expected": "Only beta marker",
+    "exit": 0,
+    "elapsed_ns": 35984458,
+    "stdout": "9c475d43e3af39a8f86c39e7574f6aa90d9f2c7a\n\n BETA_RAGHAV.md | 1 +\n 1 file changed, 1 insertion(+)\n",
+    "stderr": ""
+  },
+  {
+    "phase": "3",
+    "start": "2026-12-14T01:54:40.707+00:00",
+    "cmd": "git status -sb",
+    "expected": "Clean main",
+    "exit": 0,
+    "elapsed_ns": 20381666,
+    "stdout": "## main...origin/main\n",
+    "stderr": ""
+  },
+  {
+    "phase": "3",
+    "start": "2026-12-14T01:54:40.728+00:00",
+    "cmd": "crew board",
+    "expected": "No remaining Raghav claim",
+    "exit": 0,
+    "elapsed_ns": 753383917,
+    "stdout": "ext/popup.html  nikunj/friend  beta-test-nikunj\n",
+    "stderr": ""
+  },
+  {
+    "phase": "3",
+    "start": "2026-12-14T02:05:21.805+00:00",
+    "cmd": "crew sync",
+    "expected": "Sync Nikunj landing a339d5d9a0",
+    "exit": 0,
+    "elapsed_ns": 905735250,
+    "stdout": "Up to date at a339d5d9a0.\n",
+    "stderr": ""
+  },
+  {
+    "phase": "3",
+    "start": "2026-12-14T02:05:22.712+00:00",
+    "cmd": "crew news",
+    "expected": "Report Nikunj landing",
+    "exit": 0,
+    "elapsed_ns": 869533333,
+    "stdout": "nikunj/friend claimed ext/popup.html.\nnikunj/friend released ext/popup.html.\nnikunj/friend claimed BETA_NIKUNJ.md.\nnikunj/friend landed a339d5d9a0 \"Add Nikunj's Crew beta marker\" changing BETA_NIKUNJ.md. Run `crew sync` to get it.\n",
+    "stderr": ""
+  },
+  {
+    "phase": "3",
+    "start": "2026-12-14T02:05:23.582+00:00",
+    "cmd": "git log -1 --format=%H --stat",
+    "expected": "Verify commit and file",
+    "exit": 0,
+    "elapsed_ns": 18682375,
+    "stdout": "a339d5d9a0c78c4a73ca9ec8a61551b3e5dbeed4\n\n BETA_NIKUNJ.md | 2 ++\n 1 file changed, 2 insertions(+)\n",
+    "stderr": ""
+  },
+  {
+    "phase": "3",
+    "start": "2026-12-14T02:05:23.601+00:00",
+    "cmd": "git status -sb",
+    "expected": "Clean main",
+    "exit": 0,
+    "elapsed_ns": 20280500,
+    "stdout": "## main...origin/main\n",
+    "stderr": ""
+  },
+  {
+    "phase": "4",
+    "start": "2026-12-14T02:05:26.715+00:00",
+    "cmd": "crew claim BETA_RAGHAV.md",
+    "expected": "Hold marker for wait test",
+    "exit": 0,
+    "elapsed_ns": 2109404542,
+    "stdout": "Claimed: BETA_RAGHAV.md\n",
+    "stderr": ""
+  },
+  {
+    "phase": "4",
+    "start": "2026-12-14T02:05:28.825+00:00",
+    "cmd": "crew board",
+    "expected": "Confirm Raghav holds marker",
+    "exit": 0,
+    "elapsed_ns": 737274500,
+    "stdout": "BETA_RAGHAV.md  raghav  \n",
+    "stderr": ""
+  },
+  {
+    "phase": "4",
+    "start": "2026-12-14T02:05:35.258+00:00",
+    "cmd": "sleep 15",
+    "expected": "Hold for 15 seconds after signal",
+    "exit": 0,
+    "elapsed_ns": 15007582000,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "phase": "4",
+    "start": "2026-12-14T02:05:50.266+00:00",
+    "cmd": "crew release",
+    "expected": "Release marker",
+    "exit": 0,
+    "elapsed_ns": 1974526167,
+    "stdout": "Released: BETA_RAGHAV.md\n",
+    "stderr": ""
+  },
+  {
+    "phase": "4",
+    "start": "2026-12-14T02:05:52.241+00:00",
+    "cmd": "crew board",
+    "expected": "Verify marker free",
+    "exit": 0,
+    "elapsed_ns": 664136875,
+    "stdout": "No files are claimed.\n",
+    "stderr": ""
+  },
+  {
+    "phase": "4",
+    "start": "2026-12-14T02:10:04.058+00:00",
+    "cmd": "crew claim BETA_RAGHAV.md",
+    "expected": "Hold until Nikunj confirms waiting",
+    "exit": 0,
+    "elapsed_ns": 2141871333,
+    "stdout": "Claimed: BETA_RAGHAV.md\n",
+    "stderr": ""
+  },
+  {
+    "phase": "4",
+    "start": "2026-12-14T02:10:06.200+00:00",
+    "cmd": "crew board",
+    "expected": "Confirm raghav holds BETA_RAGHAV.md",
+    "exit": 0,
+    "elapsed_ns": 664090084,
+    "stdout": "BETA_RAGHAV.md  raghav  \n",
+    "stderr": ""
+  },
+  {
+    "phase": "4",
+    "start": "2026-12-14T02:12:09.245+00:00",
+    "cmd": "crew release",
+    "expected": "Release after Nikunj confirms waiting",
+    "exit": 0,
+    "elapsed_ns": 2437646750,
+    "stdout": "Released: BETA_RAGHAV.md\n",
+    "stderr": ""
+  },
+  {
+    "phase": "4",
+    "start": "2026-12-14T02:12:11.683+00:00",
+    "cmd": "crew board",
+    "expected": "Confirm marker free",
+    "exit": 0,
+    "elapsed_ns": 739893708,
+    "stdout": "No files are claimed.\n",
+    "stderr": ""
+  },
+  {
+    "phase": "5",
+    "start": "2026-12-14T02:14:26.937+00:00",
+    "cmd": "crew sync",
+    "expected": "Sync cleanup 215f2b775d",
+    "exit": 0,
+    "elapsed_ns": 884416333,
+    "stdout": "Up to date at 215f2b775d.\n",
+    "stderr": ""
+  },
+  {
+    "phase": "5",
+    "start": "2026-12-14T02:14:27.822+00:00",
+    "cmd": "git status -sb",
+    "expected": "Clean main",
+    "exit": 0,
+    "elapsed_ns": 17400958,
+    "stdout": "## main...origin/main\n",
+    "stderr": ""
+  },
+  {
+    "phase": "5",
+    "start": "2026-12-14T02:14:27.840+00:00",
+    "cmd": "git log -1 --format=%H --stat",
+    "expected": "Nikunj marker removed",
+    "exit": 0,
+    "elapsed_ns": 17807292,
+    "stdout": "215f2b775d28b5b18b7ef60fde9cd5fdf1c1dab6\n\n BETA_NIKUNJ.md | 2 --\n 1 file changed, 2 deletions(-)\n",
+    "stderr": ""
+  },
+  {
+    "phase": "5",
+    "start": "2026-12-14T02:14:27.858+00:00",
+    "cmd": "git ls-files BETA_RAGHAV.md BETA_NIKUNJ.md",
+    "expected": "Only Raghav marker remains",
+    "exit": 0,
+    "elapsed_ns": 15367125,
+    "stdout": "BETA_RAGHAV.md\n",
+    "stderr": ""
+  },
+  {
+    "phase": "5",
+    "start": "2026-12-14T02:14:27.873+00:00",
+    "cmd": "cat BETA_RAGHAV.md",
+    "expected": "Original one-line marker",
+    "exit": 0,
+    "elapsed_ns": 3488916,
+    "stdout": "Crew beta test by Raghav — 2026-12-14T01:54:20Z\n",
+    "stderr": ""
+  },
+  {
+    "phase": "5",
+    "start": "2026-12-14T02:14:27.877+00:00",
+    "cmd": "crew board",
+    "expected": "No outstanding claims",
+    "exit": 0,
+    "elapsed_ns": 781598042,
+    "stdout": "No files are claimed.\n",
+    "stderr": ""
+  },
+  {
+    "phase": "5",
+    "start": "2026-12-14T02:14:31.986+00:00",
+    "cmd": "crew claim BETA_RAGHAV.md --task cleanup",
+    "expected": "Reserve marker for deletion",
+    "exit": 0,
+    "elapsed_ns": 2223178167,
+    "stdout": "Claimed: BETA_RAGHAV.md\n",
+    "stderr": ""
+  },
+  {
+    "phase": "5",
+    "start": "2026-12-14T02:14:38.557+00:00",
+    "cmd": "git rm -- BETA_RAGHAV.md",
+    "expected": "Stage only marker deletion",
+    "exit": 0,
+    "elapsed_ns": 19098916,
+    "stdout": "rm 'BETA_RAGHAV.md'\n",
+    "stderr": ""
+  },
+  {
+    "phase": "5",
+    "start": "2026-12-14T02:14:38.577+00:00",
+    "cmd": "crew save \"Remove Raghav beta marker\"",
+    "expected": "Save deletion",
+    "exit": 0,
+    "elapsed_ns": 348743416,
+    "stdout": "Committed 253175992a on main.\n",
+    "stderr": ""
+  },
+  {
+    "phase": "5",
+    "start": "2026-12-14T02:14:38.926+00:00",
+    "cmd": "git diff --name-status origin/main HEAD",
+    "expected": "Only BETA_RAGHAV.md deleted",
+    "exit": 0,
+    "elapsed_ns": 16669667,
+    "stdout": "D\tBETA_RAGHAV.md\n",
+    "stderr": ""
+  },
+  {
+    "phase": "5",
+    "start": "2026-12-14T02:14:38.942+00:00",
+    "cmd": "git diff --exit-code 36245d4 HEAD",
+    "expected": "Tracked content matches pre-test main",
+    "exit": 0,
+    "elapsed_ns": 16473958,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "phase": "5",
+    "start": "2026-12-14T02:14:38.959+00:00",
+    "cmd": "git status -sb",
+    "expected": "Clean and ahead one",
+    "exit": 0,
+    "elapsed_ns": 16981875,
+    "stdout": "## main...origin/main [ahead 1]\n",
+    "stderr": ""
+  },
+  {
+    "phase": "5",
+    "start": "2026-12-14T02:14:45.591+00:00",
+    "cmd": "crew land \"Remove Raghav beta marker\"",
+    "expected": "Publish cleanup and release",
+    "exit": 0,
+    "elapsed_ns": 5051245291,
+    "stdout": "Landed a7562f6274: BETA_RAGHAV.md. Your claims are released.\n",
+    "stderr": ""
+  },
+  {
+    "phase": "5",
+    "start": "2026-12-14T02:14:50.643+00:00",
+    "cmd": "crew tidy",
+    "expected": "Prune snapshots using defaults",
+    "exit": 0,
+    "elapsed_ns": 45045375,
+    "stdout": "Removed 0 old snapshots.\n",
+    "stderr": ""
+  },
+  {
+    "phase": "5",
+    "start": "2026-12-14T02:14:50.688+00:00",
+    "cmd": "crew board",
+    "expected": "Empty board",
+    "exit": 0,
+    "elapsed_ns": 675673959,
+    "stdout": "No files are claimed.\n",
+    "stderr": ""
+  },
+  {
+    "phase": "5",
+    "start": "2026-12-14T02:14:51.364+00:00",
+    "cmd": "git status -sb",
+    "expected": "Clean main tracking origin/main",
+    "exit": 0,
+    "elapsed_ns": 21244708,
+    "stdout": "## main...origin/main\n",
+    "stderr": ""
+  },
+  {
+    "phase": "5",
+    "start": "2026-12-14T02:14:51.386+00:00",
+    "cmd": "git rev-parse HEAD",
+    "expected": "Identify final local commit",
+    "exit": 0,
+    "elapsed_ns": 17766750,
+    "stdout": "a7562f62740ffe3632916b0cd0446a2e877c60e3\n",
+    "stderr": ""
+  },
+  {
+    "phase": "5",
+    "start": "2026-12-14T02:14:51.404+00:00",
+    "cmd": "git ls-remote origin refs/heads/main",
+    "expected": "Remote matches HEAD",
+    "exit": 0,
+    "elapsed_ns": 432881750,
+    "stdout": "a7562f62740ffe3632916b0cd0446a2e877c60e3\trefs/heads/main\n",
+    "stderr": ""
+  },
+  {
+    "phase": "5",
+    "start": "2026-12-14T02:14:51.837+00:00",
+    "cmd": "git diff --exit-code 36245d4 HEAD",
+    "expected": "No net tracked changes",
+    "exit": 0,
+    "elapsed_ns": 23402833,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "phase": "5",
+    "start": "2026-12-14T02:14:51.861+00:00",
+    "cmd": "git ls-files BETA_RAGHAV.md BETA_NIKUNJ.md",
+    "expected": "Neither marker tracked",
+    "exit": 0,
+    "elapsed_ns": 19830875,
+    "stdout": "",
+    "stderr": ""
+  }
+]
